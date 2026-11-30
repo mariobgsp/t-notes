@@ -31,7 +31,7 @@ func main() {
 		uninstall()
 		return
 	}
-	serve(false)
+	serve()
 }
 
 func hasFlag(f string) bool {
@@ -44,7 +44,7 @@ func hasFlag(f string) bool {
 }
 
 // serve starts the local server and opens the default browser.
-func serve(quiet bool) {
+func serve() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/startup", startupHandler)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -105,7 +105,7 @@ func install(src string) error {
 		}
 	}
 	fmt.Println("Installed to", dest, "+ Desktop & Start Menu shortcuts")
-	serve(false)
+	serve()
 	return nil
 }
 
